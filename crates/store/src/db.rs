@@ -259,6 +259,9 @@ impl DatabaseSettings {
         if roots.is_empty() {
             return Err(StoreError::Config(format!("{path} holds no CA certificate")));
         }
+        // rustls 0.23.48 deprecates the ring provider because ring has no post-quantum key exchange. The connection is to our own PostgreSQL inside the
+        // cluster (verify-full against our own CA), where a hybrid key exchange protects nothing the network does not already; ring stays, as it needs no C toolchain.
+        #[allow(deprecated)]
         let provider = Arc::new(rustls::crypto::ring::default_provider());
         let config = rustls::ClientConfig::builder_with_provider(provider)
             .with_safe_default_protocol_versions()
