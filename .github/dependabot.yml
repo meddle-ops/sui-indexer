@@ -20,10 +20,6 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
-    # The client packages are tested with the SDK major the fleet runs; @mysten/sui 3 waits for the fleet-wide move (FU-0229).
-    ignore:
-      - dependency-name: "@mysten/sui"
-        update-types: ["version-update:semver-major"]
     groups:
       contract-npm:
         patterns: ['*']
