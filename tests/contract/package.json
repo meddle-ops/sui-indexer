@@ -14,7 +14,7 @@
   "devDependencies": {
     "@meddleware/access-gate-client": "0.0.17",
     "@meddleware/sealed-storage-client": "0.0.30",
-    "@mysten/sui": "3.1.2",
+    "@mysten/sui": "3.2.0",
     "vitest": "5.1.2"
   }
 }
