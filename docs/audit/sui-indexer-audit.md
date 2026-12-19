@@ -76,7 +76,7 @@ packages against the binary (lockfile committed, Dependabot-tracked, never shipp
   baseline of that review.
 - Tag `v0.0.9` = `a3369bb` (HEAD of `main`, 2026-10-09). Tags `v0.0.5`–`v0.0.9` were released 2026-10-08
   and 2026-10-09 (see the CHANGELOG).
-- `quay.io/meddleware-org/sui-indexer:0.0.9` = `docker.io/meddleware/sui-indexer:0.0.9` = index
+- `quay.io/meddleware/sui-indexer:0.0.9` = `docker.io/meddleware/sui-indexer:0.0.9` = index
   `sha256:aea58153…1704` (checked with `skopeo` on both registries, created 2026-10-09 17:41Z). It is
   the digest in `config/images.yaml` and in the `post-bootstrap/sui-indexer` overlay, and all deployed
   images were cosign-verified on 2026-10-09 (`bootstrap/images/verify-digests.sh`, 16/16).
@@ -171,7 +171,7 @@ Up to 0.0.11 (TS lens): npm lockfile; esbuild bundle `dist/main.mjs` (603 kB); N
 
 | Field | Value |
 | --- | --- |
-| Images | `quay.io/meddleware-org/sui-indexer:0.0.10@sha256:b3484ce42a8484383efd598a3f21d3cb7077c7e3d4b73eb0df1c740b221d8a58` and `docker.io/meddleware/sui-indexer:0.0.10` (same index digest, amd64 + arm64; cosign signature and two SPDX attestations verified 2026-10-18; superseded 0.0.9 was `sha256:aea58153…1704`); self-hosted mirror best-effort. Deployed now: 0.0.11 `sha256:c2497d4c…5abe`. 0.0.12 (Rust) not yet published: a local podman build is 38.3 MB (about 15 MB compressed; 0.0.11's amd64 image is 60.4 MB compressed) |
+| Images | `quay.io/meddleware/sui-indexer:0.0.10@sha256:b3484ce42a8484383efd598a3f21d3cb7077c7e3d4b73eb0df1c740b221d8a58` and `docker.io/meddleware/sui-indexer:0.0.10` (same index digest, amd64 + arm64; cosign signature and two SPDX attestations verified 2026-10-18; superseded 0.0.9 was `sha256:aea58153…1704`); self-hosted mirror best-effort. Deployed now: 0.0.11 `sha256:c2497d4c…5abe`. 0.0.12 (Rust) not yet published: a local podman build is 38.3 MB (about 15 MB compressed; 0.0.11's amd64 image is 60.4 MB compressed) |
 | Base images | 0.0.12: builder `docker.io/library/rust:1-slim@sha256:4cd82946…1ab7` (cargo-chef 0.1.78, cargo-about 0.9.2); runtime `gcr.io/distroless/cc-debian13:nonroot@sha256:e792ab3d…c1f2` (the gateway-rust pins). Up to 0.0.11: builder `node:2x-trixie-slim`, runtime distroless `nodejs2x-debian13:nonroot` (F17) |
 | Runtime user | `65532:65532` (distroless nonroot; the published 0.0.9 image config says `65532:65532`) |
 | Runtime FS | 0.0.14: **no volume** (all state is in PostgreSQL; the CA is a read-only ConfigMap mount at `/etc/postgres-ca`). Up to 0.0.13: `/data` (SQLite, 1 Gi Longhorn RWO PVC), mounted read-only in the `api` container from 0.0.12. The manifests set `readOnlyRootFilesystem: true`, `allowPrivilegeEscalation: false`, `capabilities.drop: [ALL]`, `runAsNonRoot` (65532), `seccompProfile: RuntimeDefault` and `automountServiceAccountToken: false`. |
@@ -180,7 +180,7 @@ Up to 0.0.11 (TS lens): npm lockfile; esbuild bundle `dist/main.mjs` (603 kB); N
 
 **Location:** `sui-indexer/docs/audit/sui-indexer-audit.md`. This is the canonical audit (repo-local).
 
-> **Access note:** `meddleware-org/sui-indexer` is not in this session's attached repository list.
+> **Access note:** `meddleware-hq/sui-indexer` is not in this session's attached repository list.
 > It is public, so it was cloned read-only. Nothing was pushed.
 
 ---
@@ -467,7 +467,7 @@ configuration and the cluster platform (platform lens).
 | `npm run check:licenses` | 24 production packages; 4 without a licence file in the package (`@mysten/bcs`, `@mysten/seal`, `@mysten/utils`, `poseidon-lite`: the declared licence is recorded instead); `dist/THIRD_PARTY_LICENSES` contains the Apache-2.0 text |
 | `npm ls` | one `@mysten/sui` (2.35.0) across both clients; `access-gate-client` 0.0.8 deduped under `sealed-storage-client` |
 | Lockfile install scripts | `esbuild` (dev), `fsevents` (dev, optional) |
-| `skopeo inspect` | `quay.io/meddleware-org/sui-indexer:0.0.9` and `docker.io/meddleware/sui-indexer:0.0.9` both `sha256:aea58153…1704`, equal to `config/images.yaml` |
+| `skopeo inspect` | `quay.io/meddleware/sui-indexer:0.0.9` and `docker.io/meddleware/sui-indexer:0.0.9` both `sha256:aea58153…1704`, equal to `config/images.yaml` |
 | Published image config (amd64) | `User 65532:65532`; `PORT=8080 DB_PATH=/data/indexer.db`; label version `0.0.9` (no `v`); `/app` holds `main.mjs`, `package.json`, `package-lock.json`, `THIRD_PARTY_LICENSES` (91.9 kB) |
 | Docker Hub referrers of the 0.0.9 index | GitHub provenance (`slsa.dev/provenance/v1`), cosign signature, and the SPDX SBOM attestation (annotation still reads `cosign/sign/v1`). The SBOM has 17 packages: the 15 Debian/Node packages, the root `@meddleware/sui-indexer` and the image; **none** of the bundled npm packages (F18) |
 | Live service | `/healthz` 200 with both streams ok; coverage and gate stats as in Deployment status; `limit=05` answered `301` to `limit=5` with `max-age=86400`; head page `Cache-Control: public, max-age=10, s-maxage=30` with an ETag |
@@ -1933,7 +1933,7 @@ vitest 5 majors per the workspace decisions.
 
 | Authority | Where | Custody | Gates |
 | --- | --- | --- | --- |
-| Push to `quay.io/meddleware-org`, `docker.io/meddleware` | `docker-publish.yml` (tag `v*`) | repo secrets (`QUAY_*`, `DOCKERHUB_*`) | releases; credentials inventory is a maintainer item (`OPERATOR_TASKS.md`) |
+| Push to `quay.io/meddleware`, `docker.io/meddleware` | `docker-publish.yml` (tag `v*`) | repo secrets (`QUAY_*`, `DOCKERHUB_*`) | releases; credentials inventory is a maintainer item (`OPERATOR_TASKS.md`) |
 | Copy to self-hosted registry (`mirror-private`, by digest) | same | `PRIVATE_REGISTRY_*` | best-effort |
 | Signing / attestation | same | OIDC keyless (`id-token: write`, `attestations: write`) | releases |
 
@@ -2002,7 +2002,7 @@ next to the syft SPDX attestation; the self-hosted mirror receives them as refer
 The signer identity (Fulcio certificate SAN = this repo's `docker-publish.yml` at the tag ref) is
 checked for every deployed image by `bootstrap/images/verify-digests.sh` (16/16 on 2026-10-09). The
 command printed by the release is
-`cosign verify <image>@<digest> --certificate-identity-regexp '^https://github.com/meddleware-org/sui-indexer/\.github/workflows/docker-publish\.yml@refs/tags/v' --certificate-oidc-issuer https://token.actions.githubusercontent.com`.
+`cosign verify <image>@<digest> --certificate-identity-regexp '^https://github.com/meddleware-hq/sui-indexer/\.github/workflows/docker-publish\.yml@refs/tags/v' --certificate-oidc-issuer https://token.actions.githubusercontent.com`.
 It was not re-run in this pass (cosign not installed).
 
 ### B.IMG-2 Cluster manifests (`post-bootstrap/sui-indexer`; rewritten 2026-10-20 for 0.0.14, not yet applied)

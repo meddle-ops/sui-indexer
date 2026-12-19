@@ -56,9 +56,9 @@ FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872
 ARG VERSION=dev
 ARG VENDOR="Meddleware"
 ARG DESCRIPTION="Lean read-indexer for the Meddleware Sui packages (access_gate, sealed_content)."
-ARG SOURCE_URL="https://github.com/meddleware-org/sui-indexer"
-ARG DOCUMENTATION_URL="https://github.com/meddleware-org/sui-indexer#readme"
-ARG IMAGE_URL="https://quay.io/meddleware-org/sui-indexer"
+ARG SOURCE_URL="https://github.com/meddleware-hq/sui-indexer"
+ARG DOCUMENTATION_URL="https://github.com/meddleware-hq/sui-indexer#readme"
+ARG IMAGE_URL="https://quay.io/meddleware/sui-indexer"
 
 LABEL org.opencontainers.image.title="sui-indexer" \
       org.opencontainers.image.description="${DESCRIPTION}" \
