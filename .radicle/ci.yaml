@@ -1,0 +1,12 @@
+# Radicle CI (ci-adapter): the compile and unit-test part of rust-ci.yml. The job image has no rustfmt or clippy and may only reach crates.io, so formatting, lints,
+# coverage, cargo-deny and the SBOM gate stay on GitHub Actions; the database tests need PostgreSQL, which a job does not have.
+version: 1
+jobs:
+  - name: check
+    image: docker.io/library/rust:1-slim@sha256:4df2ae8cfdfebdfc13a65da7f253b73d68983dc0339f2719bc17a279c913b13d
+    needs_network: mirrors
+    resources: medium
+    run:
+      # CARGO_HOME moves off the read-only image path; the build output goes to the job's own scratch volume.
+      - export CARGO_HOME=/tmp/cargo CARGO_TARGET_DIR=/tmp/target
+      - cargo check --locked --workspace --all-targets
