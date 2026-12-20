@@ -5,12 +5,12 @@ members = ["crates/store", "crates/ingest", "crates/api", "crates/testkit"]
 
 # Fields every crate inherits, so one edit bumps the version of all.
 [workspace.package]
-version = "0.0.27"
+version = "0.0.28"
 edition = "2024"
 # The dependency graph's floor (checked in CI by the `msrv` job).
 rust-version = "1.88"
 license = "0BSD"
-repository = "https://github.com/meddleware-org/sui-indexer"
+repository = "https://github.com/meddleware-hq/sui-indexer"
 publish = false
 
 [workspace.lints.rust]

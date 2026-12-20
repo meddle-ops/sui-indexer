@@ -1397,7 +1397,7 @@ checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 
 [[package]]
 name = "sui-indexer-api"
-version = "0.0.27"
+version = "0.0.28"
 dependencies = [
  "base64 0.23.1",
  "bytes",
@@ -1414,7 +1414,7 @@ dependencies = [
 
 [[package]]
 name = "sui-indexer-ingest"
-version = "0.0.27"
+version = "0.0.28"
 dependencies = [
  "base64 0.23.1",
  "bs58",
@@ -1431,7 +1431,7 @@ dependencies = [
 
 [[package]]
 name = "sui-indexer-store"
-version = "0.0.27"
+version = "0.0.28"
 dependencies = [
  "deadpool-postgres",
  "getrandom 0.4.4",
@@ -1448,7 +1448,7 @@ dependencies = [
 
 [[package]]
 name = "sui-indexer-testkit"
-version = "0.0.27"
+version = "0.0.28"
 dependencies = [
  "serde_json",
  "sui-indexer-store",
@@ -1741,9 +1741,9 @@ dependencies = [
 
 [[package]]
 name = "tonic"
-version = "0.14.9"
+version = "0.14.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e2cdfc673aabd30fe8fee92e65837b644c37c5d47f0f97ae6d5e0f1237d15e1b"
+checksum = "1dfb7aff91a5e87d127cd57d64b28c318ecce73f8c494cdfa3dede165eaa5064"
 dependencies = [
  "async-trait",
  "axum",
