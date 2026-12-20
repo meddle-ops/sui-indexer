@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.28] - 2026-12-19
+
+### Changed
+
+- Published from the GitHub organisation `meddleware-hq`: the repository moved, so the release signature, provenance and registry namespace follow. No code change.
+
 ## [0.0.27] - 2026-12-11
 
 - Every API error is an RFC 9457 problem document (`application/problem+json`: `type` `about:blank`, `title`, `status`, `detail`); `error` stays as an extension member with the same message, so every client keeps working (workspace decision D178). The 405 and 429 answers use it too.
