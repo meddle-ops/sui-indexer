@@ -176,7 +176,7 @@ for amd64, `ubuntu-24.04-arm` for arm64; the earlier single QEMU-emulated build 
 hold no registry credentials: each exports an OCI archive, a short job pushes it as `<commit>-amd64` /
 `<commit>-arm64`, and a merge job builds the multi-arch index (`docker buildx imagetools create`, which keeps
 each architecture's BuildKit provenance), scans it with Trivy **by digest**, then signs it and attaches the
-SBOMs and the build-provenance attestation. Everything (signature, attestations, the self-hosted mirror) is tied
+SBOMs and the build-provenance attestation. Everything (signature, attestations, the node's copy in the private registry) is tied
 to that merged index digest. The `<commit>-<arch>` tags are build intermediates and are left in place: deploy by
 the signed index digest, never by those tags. To exercise the pipeline without publishing, run the workflow by
 hand (Actions, "Publish (Docker)", `dry_run` on, the default): it builds both architectures and merges and scans
